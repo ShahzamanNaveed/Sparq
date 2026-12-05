@@ -13,9 +13,12 @@ from hashlib import sha256
 from itertools import combinations
 from pathlib import Path
 import re
+import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 SPEC = ROOT / "docs" / "SPARQ_LANGUAGE_SPEC.md"
 DOCUMENT = ROOT / "docs" / "LL1_ANALYSIS.md"
 EPSILON = "ε"

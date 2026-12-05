@@ -10,6 +10,12 @@ import argparse
 import heapq
 import struct
 from dataclasses import dataclass
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from sparq.ast_nodes import BinaryExpr, Expr, LiteralExpr, ScalarDecl, ShowStmt, UnaryExpr, VarRef
 from sparq.lexer import Lexer

@@ -6,6 +6,12 @@ These tables do not execute, reorder, replace, or verify production IR.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from sparq.ir import (
     Binary, Compare, Constant, Convert, InitScalar, Load, Move, RoutineId,

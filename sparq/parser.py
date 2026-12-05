@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, fields, is_dataclass
 from functools import wraps
 import math
+from pathlib import Path
 import re
+import sys
 
 from sparq.ast_nodes import (
     ArrayAccess, ArrayDecl, AssignStmt, BinaryExpr, Block, CallExpr, CallStmt,
@@ -563,3 +565,57 @@ class Parser:
         while self.match(TokenType.COMMA):
             args.append(self._parse_nested_expression())
         return tuple(args)
+
+
+def format_ast(node: object, indent: int = 0) -> str:
+    """Format an AST node tree for human-readable CLI inspection."""
+    prefix = "  " * indent
+    if not is_dataclass(node):
+        return f"{prefix}{node!r}"
+    name = type(node).__name__
+    scalar_parts: list[str] = []
+    child_lines: list[str] = []
+    for field in fields(node):
+        if field.name == "span":
+            continue
+        value = getattr(node, field.name)
+        if is_dataclass(value):
+            child_lines.append(f"{prefix}  {field.name}:")
+            child_lines.append(format_ast(value, indent + 2))
+        elif isinstance(value, tuple):
+            if not value:
+                scalar_parts.append(f"{field.name}=()")
+            else:
+                child_lines.append(f"{prefix}  {field.name}:")
+                for item in value:
+                    child_lines.append(format_ast(item, indent + 2))
+        elif isinstance(value, TokenType):
+            scalar_parts.append(f"{field.name}={value.name}")
+        else:
+            scalar_parts.append(f"{field.name}={value!r}")
+    header = f"{prefix}{name}({', '.join(scalar_parts)})" if scalar_parts else f"{prefix}{name}"
+    if not child_lines:
+        return header
+    return "\n".join([header, *child_lines])
+
+
+def main(argv: list[str] | None = None) -> int:
+    from sparq.errors import LexicalError
+    from sparq.lexer import Lexer
+
+    args = sys.argv[1:] if argv is None else argv
+    if len(args) != 1:
+        print("Usage: python -m sparq.parser SOURCE.spq", file=sys.stderr)
+        return 2
+    try:
+        source = Path(args[0]).read_text(encoding="utf-8")
+        program = Parser(Lexer(source).tokenize()).parse()
+    except (OSError, UnicodeError, LexicalError, ParseError) as exc:
+        print(exc, file=sys.stderr)
+        return 1
+    print(format_ast(program))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
