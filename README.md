@@ -60,9 +60,9 @@ python -m pytest -q
 
 > Fill in your group's actual names, roll numbers, and individual contributions before submission:
 
-- **Member 1 (`<Name / Roll No>`):** Front-End (Language Specification, Lexer & Parser) — Sparq language design & BNF (`docs/SPARQ_LANGUAGE_SPEC.md`), scanner & tokens (`sparq/token.py`, `sparq/lexer.py`, `sparq/errors.py`), recursive-descent parser & AST (`sparq/ast_nodes.py`, `sparq/parser.py`), parsing theory tools (`tools/ll1_analysis.py`, `tools/operator_precedence.py`, `tools/lr_analysis.py`), and lexer/parser test suites.
-- **Member 2 (`<Name / Roll No>`):** Middle-End (Semantic Analysis, SDT & TAC Generation) — Symbol tables, scopes & type rules (`sparq/symbols.py`, `sparq/type_rules.py`, `sparq/semantic.py`, `sparq/statement_semantic.py`, `sparq/function_semantic.py`, `sparq/program_semantic.py`), SDD/SDT/DAG & IR demos (`tools/semantic_demonstrations.py`, `tools/ir_demonstrations.py`), TAC IR, verifier & lowering (`sparq/ir.py`, `sparq/ir_builder.py`, `sparq/ir_verify.py`, `sparq/expression_lowering.py`, `sparq/statement_lowering.py`, `sparq/function_lowering.py`, `sparq/tac.py`), and semantic/TAC test suites.
-- **Member 3 (`<Name / Roll No>`):** Back-End & Tooling (Optimization, Target Codegen, VM & UI) — CFG/DAG/constant/dead-code optimization (`sparq/optimization.py`), 3-register target ISA & code generation (`sparq/target.py`, `sparq/target_codegen.py`), machine-dependent target optimization (`sparq/target_optimization.py`), virtual machine (`sparq/vm.py`), desktop workbench UI (`sparq/gui.py`), and optimization/target/VM/integration test suites.
+- **Member 1 (`<Salman Tahir / 23F-3042>`):** **Front-End (Phases 1–3)** — Language specification & BNF, Lexer (`token.py`, `lexer.py`), Recursive-Descent Parser & AST (`parser.py`, `ast_nodes.py`), parsing theory demos (`ll1_analysis.py`, `lr_analysis.py`, `operator_precedence.py`), and front-end tests.
+- **Member 2 (`<Shahzaman Naveed / 23F-0871>`):** **Middle-End (Phases 4–5)** — Symbol tables, scopes & type checking (`symbols.py`, `type_rules.py`, `*semantic.py`), SDD/SDT & IR demos, Three-Address Code generation & verification (`ir*.py`, `*_lowering.py`, `tac.py`), and middle-end tests.
+- **Member 3 (`<Hassan Bashir / 23F-0722>`):** **Back-End & UI (Phases 6–7)** — Code optimization (`optimization.py`), target code generation & optimization (`target*.py`), Virtual Machine (`vm.py`), Desktop UI (`gui.py`), and back-end/integration tests.
 
 ## External tools and academic integrity
 
